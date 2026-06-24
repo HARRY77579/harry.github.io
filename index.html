@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guns.lol Premium Bio</title>
+    
+    <!-- شعار الماسة بجانب رابط الموقع في المتصفح -->
+    <link rel="icon" href="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f48e.png" type="image/png">
+    
+    <!-- مكتبة الأيقونات -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+            background-color: #050505;
+        }
+
+        /* شاشة الدخول لتفعيل الصوت تلقائياً */
+        .enter-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .enter-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .enter-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* خلفية الفيديو */
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: grayscale(100%) brightness(0.65) contrast(1.2);
+            transition: filter 0.5s ease;
+        }
+
+        /* الطبقة الشفافة فوق الفيديو */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 0;
+        }
+
+        /* زر الصوت العائم (فوق يسار) */
+        .sound-toggle-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(20, 20, 20, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* تأثير النبض لزر الصوت عشان يضغطوه */
+        @keyframes soundPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        .sound-toggle-btn.pulsing {
+            animation: soundPulse 2s infinite;
+        }
+
+        .sound-toggle-btn:hover {
+            transform: scale(1.15) rotate(10deg);
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 360px;
+            animation: bioAppear 0.8s cubic-bezier(0.1, 0.9, 0.2, 1);
+        }
+
+        @keyframes bioAppear {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* قسم الملف الشخصي */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-image {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.12) rotate(5deg);
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+        }
+
+        .username {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .badge {
+            background: rgba(30, 30, 30, 0.6);
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .badge:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: rgba(50, 50, 50, 0.8);
+            border-color: rgba(78, 168, 222, 0.6);
+            box-shadow: 0 5px 15px rgba(78, 168, 222, 0.3);
+            color: #fff;
+        }
+
+        /* أزرار التواصل (سبوتيفاي وانستا) */
+        .social-circles {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ddd;
+            font-size: 1.35rem;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* أنميشن الماوس على سبوتيفاي */
+        .social-btn.spotify:hover {
+            color: #fff;
+            background: #1DB954;
+            border-color: #1DB954;
+            transform: translateY(-6px) scale(1.18);
+            box-shadow: 0 10px 25px rgba(29, 185, 84, 0.5);
+        }
+
+        /* أنميشن الماوس على انستقرام */
+        .social-btn.instagram:hover {
+            color: #fff;
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            border-color: transparent;
+            transform: translateY(-6px) scale(1.18);
+            box-shadow: 0 10px 25px rgba(214, 36, 159, 0.5);
+        }
+
+        /* مشغل الموسيقى */
+        .player-container {
+            background: rgba(24, 24, 24, 0.75);
+            backdrop-filter: blur(12px);
+            padding: 18px 22px;
+            border-radius: 16px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .player-container:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            background: rgba(30, 30, 30, 0.85);
+        }
+
+        .player-top {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .track-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #f0f0f0;
+            letter-spacing: 0.3px;
+        }
+
+        /* شريط التقدم والوقت */
+        .player-mid {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .time-text {
+            font-size: 0.75rem;
+            color: #aaa;
+            font-weight: 600;
+            min-width: 32px;
+            text-align: center;
+            user-select: none;
+        }
+
+        .progress-bar-bg {
+            flex-grow: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            transition: height 0.2s ease;
+        }
+
+        .progress-bar-bg:hover {
+            height: 8px;
+        }
+
+        .progress-bar-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: #fff;
+            width: 16%; /* 0:44 من 4:30 */
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+            transition: width 0.1s linear;
+        }
+
+        /* أزرار التحكم بالموسيقى */
+        .player-bot {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            color: #ccc;
+        }
+
+        .player-bot i {
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .player-bot i:hover {
+            color: #fff;
+            transform: scale(1.3);
+            text-shadow: 0 0 12px rgba(255,255,255,0.6);
+        }
+
+        .player-bot i:active {
+            transform: scale(0.9);
+        }
+
+        .play-btn {
+            font-size: 1.35rem !important;
+            width: 25px;
+            text-align: center;
+        }
+
+        /* أنميشن دوران الصورة الجديدة المستمر */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .rotating-image {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            animation: spin 4s linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة الدخول الاضطرارية لتشغيل الصوت تلقائياً -->
+    <div id="enterScreen" class="enter-screen">
+        <div class="enter-text" style="animation: soundPulse 1.5s infinite;">[ CLICK TO ENTER ]</div>
+    </div>
+
+    <!-- خلفية الفيديو -->
+    <video id="bgVideo" class="video-background" autoplay loop muted playsinline>
+        <source src="https://files.catbox.moe/y7waa6.mp4" type="video/mp4"> 
+    </video>
+
+    <div class="overlay"></div>
+
+    <!-- زر التحكم بالصوت (فوق يسار) -->
+    <button id="soundToggle" class="sound-toggle-btn pulsing" title="تشغيل/كتم الصوت">
+        <i class="fa-solid fa-volume-xmark"></i>
+    </button>
+
+    <div class="container">
+        
+        <!-- الحساب والصورة -->
+        <div class="profile-section">
+            <img src="https://files.catbox.moe/3dfovo.jpg" alt="harry_he1" class="profile-image">
+            
+            <div class="username">
+                <i class="fa-solid fa-circle-check" style="color: #1da1f2; font-size: 0.95rem;"></i> harry_he1
+            </div>
+            
+            <div class="badge">
+                <span style="color: #4ea8de; font-size: 0.95rem;">💎</span> I.M DIFFICULT BUT EASY WITH YOU
+            </div>
+        </div>
+
+        <!-- الدوائر الزجاجية -->
+        <div class="social-circles">
+            <a href="https://open.spotify.com/user/315ynriluct3xop6cmncbbgjmuay?si=da21abb2508042b2" target="_blank" class="social-btn spotify" title="Spotify">
+                <i class="fa-brands fa-spotify"></i>
+            </a>
+            <a href="https://www.instagram.com/s68s.v/?hl=en" target="_blank" class="social-btn instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </div>
+
+        <!-- مشغل الميديا -->
+        <div class="player-container">
+            <div class="player-top">
+                <span class="track-name">Gevara</span>
+                <img src="https://files.catbox.moe/3dfovo.jpg" class="rotating-image" alt="icon">
+            </div>
+
+            <div class="player-mid">
+                <span id="currentTime" class="time-text">0:44</span>
+                <div class="progress-bar-bg" id="progressContainer">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+                <span class="time-text">4:30</span>
+            </div>
+
+            <div class="player-bot">
+                <i class="fa-solid fa-backward-step"></i>
+                <i class="fa-solid fa-pause play-btn" id="playPauseBtn"></i>
+                <i class="fa-solid fa-forward-step"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- برمجة مشغل الموسيقى (شريط الوقت) ---
+        const progressFill = document.getElementById('progressFill');
+        const currentTimeEl = document.getElementById('currentTime');
+        const progressContainer = document.getElementById('progressContainer');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        
+        let isPlaying = true;
+        let seconds = 44; 
+        const totalSeconds = 270; 
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function updateUI() {
+            currentTimeEl.textContent = formatTime(seconds);
+            const percent = (seconds / totalSeconds) * 100;
+            progressFill.style.width = `${percent}%`;
+        }
+
+        function stepProgress() {
+            if (isPlaying && seconds < totalSeconds) {
+                seconds++;
+                updateUI();
+            } else if (seconds >= totalSeconds) {
+                seconds = 0;
+            }
+        }
+
+        let timer = setInterval(stepProgress, 1000);
+
+        playPauseBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            playPauseBtn.className = isPlaying ? "fa-solid fa-pause play-btn" : "fa-solid fa-play play-btn";
+        });
+
+        progressContainer.addEventListener('click', (e) => {
+            const rect = progressContainer.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const percentage = Math.max(0, Math.min(1, clickX / rect.width));
+            seconds = Math.round(totalSeconds * percentage);
+            updateUI();
+        });
+
+        // --- برمجة زر الصوت وشاشة الدخول ---
+        const soundToggle = document.getElementById('soundToggle');
+        const bgVideo = document.getElementById('bgVideo');
+        const soundIcon = soundToggle.querySelector('i');
+        const enterScreen = document.getElementById('enterScreen');
+
+        // عند الضغط على شاشة الدخول يشتغل الصوت فوراً وتختفي الشاشة
+        enterScreen.addEventListener('click', () => {
+            enterScreen.classList.add('fade-out');
+            bgVideo.muted = false;
+            soundIcon.className = 'fa-solid fa-volume-high';
+            soundToggle.classList.remove('pulsing');
+        });
+
+        soundToggle.addEventListener('click', () => {
+            bgVideo.muted = !bgVideo.muted;
+            if (bgVideo.muted) {
+                soundIcon.className = 'fa-solid fa-volume-xmark';
+                soundToggle.classList.add('pulsing');
+            } else {
+                soundIcon.className = 'fa-solid fa-volume-high';
+                soundToggle.classList.remove('pulsing');
+            }
+        });
+    </script>
+</body>
+</html>
